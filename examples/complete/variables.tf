@@ -21,3 +21,14 @@ variable "image_url" {
   type        = string
   default     = "https://example.com/system.qcow2"
 }
+
+variable "proxmox_endpoint" {
+  description = "Proxmox VE API endpoint, for example https://pve.example.com:8006/."
+  type        = string
+}
+
+variable "proxmox_api_token" {
+  description = "Proxmox VE API token in the form user@realm!tokenid=secret."
+  type        = string
+  sensitive   = true
+}
