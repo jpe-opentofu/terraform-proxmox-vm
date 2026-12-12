@@ -48,12 +48,15 @@ module "vm" {
 
       user_data = {
         datastore_id = var.snippet_datastore_id
-        content      = <<-CLOUD_CONFIG
-          #cloud-config
-          package_update: false
-        CLOUD_CONFIG
       }
     }
+  }
+
+  vm_user_data = {
+    web = <<-CLOUD_CONFIG
+      #cloud-config
+      package_update: false
+    CLOUD_CONFIG
   }
 }
 

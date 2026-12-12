@@ -101,7 +101,6 @@ variable "vms" {
     }))
 
     user_data = optional(object({
-      content      = string
       datastore_id = string
       file_name    = optional(string)
     }))
@@ -144,6 +143,13 @@ variable "vms" {
     ])
     error_message = "A VM image reference must exist in images, use a matching node and datastore, and have a boot disk; it cannot be combined with clone."
   }
+}
+
+variable "vm_user_data" {
+  description = "Cloud-init user-data content keyed by VM key, for each VM that sets user_data; separate from vms so it stays sensitive."
+  type        = map(string)
+  default     = {}
+  sensitive   = true
 }
 
 variable "vm_passwords" {

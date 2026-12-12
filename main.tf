@@ -23,7 +23,7 @@ resource "proxmox_virtual_environment_file" "user_data" {
   node_name    = each.value.node_name
 
   source_raw {
-    data      = each.value.user_data.content
+    data      = var.vm_user_data[each.key]
     file_name = coalesce(each.value.user_data.file_name, "${each.key}-user-data.yaml")
   }
 }

@@ -109,9 +109,11 @@ run "user_data_is_uploaded_and_attached" {
         node_name = "node1"
         user_data = {
           datastore_id = "local"
-          content      = "#cloud-config\n"
         }
       }
+    }
+    vm_user_data = {
+      web = "#cloud-config\n"
     }
   }
 

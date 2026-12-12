@@ -61,7 +61,7 @@ The snippet datastore must support the Proxmox `snippets` content type.
 
 The following requirements are needed by this module:
 
-- terraform (>= 1.6)
+- terraform (>= 1.9)
 
 - proxmox (>= 0.125.2)
 
@@ -114,6 +114,14 @@ Default: `{}`
 ### vm\_passwords
 
 Description: Cloud-init user account passwords keyed by VM key; separate from vms so they stay sensitive.
+
+Type: `map(string)`
+
+Default: `{}`
+
+### vm\_user\_data
+
+Description: Cloud-init user-data content keyed by VM key, for each VM that sets user\_data; separate from vms so it stays sensitive.
 
 Type: `map(string)`
 
@@ -205,7 +213,6 @@ map(object({
     }))
 
     user_data = optional(object({
-      content      = string
       datastore_id = string
       file_name    = optional(string)
     }))
