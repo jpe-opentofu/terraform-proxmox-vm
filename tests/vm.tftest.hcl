@@ -92,15 +92,8 @@ run "image_download_is_attached_to_the_boot_disk" {
 }
 
 run "user_data_is_uploaded_and_attached" {
-  # The snippet ID is only known after apply, so it is fixed here for the plan.
-  override_resource {
-    target = proxmox_virtual_environment_file.user_data
-    values = {
-      id = "local:snippets/web-user-data.yaml"
-    }
-  }
-
-  command = plan
+  # The snippet ID is known only after apply; the mock provider supplies it.
+  command = apply
 
   variables {
     vms = {
